@@ -7,7 +7,9 @@ const { Pool } = require('pg');
 
 const app = express();
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+  origin: 'https://school-frontend-alpha-murex.vercel.app/'
+}));
 
 const db = new Pool({
   connectionString: process.env.DATABASE_URL,
